@@ -1,0 +1,45 @@
+data:
+  source: "sklearn"
+  dataset_name: "breast_cancer"
+  csv_path: ""
+  target_column: ""
+  test_size: 0.2
+  random_state: 42
+
+processing:
+  scaling: "standard"            # "standard", "minmax", or "none"
+  handle_missing: "mean"         # "mean", "median", "most_frequent", or "drop"
+  correlation_threshold: 1.0     # drop features correlated above this (1.0 to disable)
+
+model:
+  algorithm: "random_forest"     # used when compare_all is false
+  compare_all: true              # run all algorithms and pick the best
+  tune: true                     # hyperparameter tuning via GridSearchCV
+  cv_folds: 5
+  params:
+    random_forest:
+      n_estimators: 200
+      random_state: 42
+    logistic_regression:
+      max_iter: 1000
+      random_state: 42
+    svm:
+      kernel: "rbf"
+      random_state: 42
+    xgboost:
+      n_estimators: 200
+      random_state: 42
+      eval_metric: "logloss"
+    lightgbm:
+      n_estimators: 200
+      random_state: 42
+      verbose: -1
+    knn:
+      n_neighbors: 5
+
+eda:
+  enabled: true                  # run exploratory data analysis before processing
+
+output:
+  model_dir: "models"
+  plot_dir: "plots"
