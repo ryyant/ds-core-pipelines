@@ -1,5 +1,6 @@
 from .data_extractor import DataExtractor
 from .data_processor import DataProcessor
+from .data_validator import DataValidator
 from .eda_analyzer import EDAAnalyzer
 from .model_trainer import ModelTrainer
 from .model_evaluator import ModelEvaluator

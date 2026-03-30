@@ -37,6 +37,16 @@ model:
     knn:
       n_neighbors: 5
 
+validation:
+  enabled: true                  # run data validation between extract and process
+  null_threshold: 0.5            # warn if any column exceeds this null fraction
+  duplicate_threshold: 0.1       # warn if duplicate rows exceed this fraction
+  constant_threshold: 0.99       # warn if a column has one value >= this fraction
+  leakage_threshold: 0.95        # warn if feature-target correlation exceeds this
+  drift_p_value: 0.01            # KS-test p-value threshold for drift detection
+  min_rows: 50                   # minimum acceptable row count
+  block_on_failure: false        # true = raise error on failures; false = warn only
+
 eda:
   enabled: true                  # run exploratory data analysis before processing
 

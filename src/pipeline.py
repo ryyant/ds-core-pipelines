@@ -3,6 +3,7 @@ from typing import List
 
 from .data_extractor import DataExtractor
 from .data_processor import DataProcessor
+from .data_validator import DataValidator
 from .eda_analyzer import EDAAnalyzer
 from .model_evaluator import ModelEvaluator
 from .model_store import ModelStore
@@ -23,6 +24,8 @@ class Pipeline:
         self.store = ModelStore(config.get("output", {}).get("model_dir", "models"))
         self.visualizer = Visualizer(config.get("output", {}).get("plot_dir", "plots"))
 
+        self.validator = DataValidator(config)
+
         target = config["data"].get("target_column", "") or "target"
         self.eda = EDAAnalyzer(target_column=target)
         self.run_eda = config.get("eda", {}).get("enabled", True)
@@ -35,6 +38,10 @@ class Pipeline:
         # --- Extract ---
         logger.info("Extracting data...")
         df = self.extractor.extract()
+
+        # --- Validate ---
+        logger.info("Validating data...")
+        df = self.validator.validate(df)
 
         # --- EDA ---
         if self.run_eda:
